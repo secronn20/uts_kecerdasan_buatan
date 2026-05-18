@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prediksi Energi</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        PREDIKSI ENERGI SURYA
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/predict">Prediksi</a></li>
+        <li><a href="/comparison">Perbandingan</a></li>
+        <li><a href="/about">Tentang</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <div class="form-box">
+
+        <h1>Form Prediksi</h1>
+
+        <form method="POST">
+
+            <label>DC Power</label>
+
+            <input
+                type="number"
+                step="any"
+                name="dc_power"
+                placeholder="Contoh: 3500"
+                required
+            >
+
+            <small>Daya DC panel surya.</small>
+
+            <label>Jam</label>
+
+            <input
+                type="number"
+                name="hour"
+                placeholder="Contoh: 14"
+                required
+            >
+
+            <small>Masukkan jam 0 - 23.</small>
+
+            <label>Menit</label>
+
+            <input
+                type="number"
+                name="minute"
+                placeholder="Contoh: 30"
+                required
+            >
+
+            <small>Masukkan menit 0 - 59.</small>
+
+            <label>Hari Ke</label>
+
+            <input
+                type="number"
+                name="day_of_week"
+                placeholder="Contoh: 2"
+                required
+            >
+
+            <small>0 = Senin, 6 = Minggu.</small>
+
+            <label>Tanggal</label>
+
+            <input
+                type="number"
+                name="day"
+                placeholder="Contoh: 15"
+                required
+            >
+
+            <small>Tanggal dalam bulan.</small>
+
+            <label>Bulan</label>
+
+            <input
+                type="number"
+                name="month"
+                placeholder="Contoh: 6"
+                required
+            >
+
+            <small>1 = Januari, 12 = Desember.</small>
+
+            <button type="submit">
+                Prediksi Sekarang
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

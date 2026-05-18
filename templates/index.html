@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard Prediksi Energi Surya</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">PREDIKSI ENERGI SURYA</div>
+
+      <ul class="nav-links">
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/predict">Prediksi</a></li>
+        <li><a href="/comparison">Perbandingan</a></li>
+        <li><a href="/about">Tentang</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Dashboard Prediksi Energi Surya</h1>
+
+        <p>
+          Implementasi Artificial Intelligence menggunakan 5 algoritma machine
+          learning untuk memprediksi produksi energi panel surya.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/predict" class="btn"> Mulai Prediksi </a>
+
+          <a href="/comparison" class="btn secondary"> Lihat Perbandingan </a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Hasil Prediksi</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">
+        Hasil Prediksi Energi Surya
+    </h1>
+
+    <div class="results-grid">
+
+        {% for model, value in predictions.items() %}
+
+        <div class="result-card">
+
+            <h2>{{ model }}</h2>
+
+            <p>{{ value }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="chart-box">
+
+        <h2>Grafik Hasil Prediksi</h2>
+
+        <canvas id="predictionChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+const predictionData = {{ predictions | tojson }};
+
+const labels = Object.keys(predictionData);
+
+const values = Object.values(predictionData)
+    .map(v => parseFloat(v) || 0);
+
+new Chart(document.getElementById('predictionChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+            label: 'Hasil Prediksi',
+            data: values,
+            borderWidth: 2
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

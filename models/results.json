@@ -1,0 +1,34 @@
+{
+  "comparison": [
+    {
+      "Model": "Linear Regression",
+      "MAE": 6.0114,
+      "RMSE": 16.296,
+      "R2": 1.0
+    },
+    {
+      "Model": "ANN",
+      "MAE": 1698.4321,
+      "RMSE": 2085.2664,
+      "R2": 0.9315
+    },
+    {
+      "Model": "LSTM",
+      "MAE": 1621.5787,
+      "RMSE": 2578.1492,
+      "R2": 0.8937
+    },
+    {
+      "Model": "K-Means",
+      "MAE": 0.0,
+      "RMSE": 999999.0,
+      "R2": 0.328
+    },
+    {
+      "Model": "Backpropagation",
+      "MAE": 1236.8847,
+      "RMSE": 1540.8909,
+      "R2": 0.9626
+    }
+  ]
+}

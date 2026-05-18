@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Model Comparison</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            PREDIKSI ENERGI SURYA
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/predict">Prediksi</a></li>
+            <li><a href="/comparison">Perbandingan</a></li>
+            <li><a href="/about">Tentang</a></li>
+        </ul>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 class="title">
+            Model Comparison Dashboard
+        </h1>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Model</th>
+                    <th>MAE</th>
+                    <th>RMSE</th>
+                    <th>R2</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in comparison %}
+
+                <tr>
+                    <td>{{ row.Model }}</td>
+                    <td>{{ row.MAE }}</td>
+                    <td>{{ row.RMSE }}</td>
+                    <td>{{ row.R2 }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div class="chart-box">
+
+            <h2>RMSE Comparison</h2>
+
+            <canvas id="rmseChart"></canvas>
+
+        </div>
+
+        <div class="chart-box">
+
+            <h2>MAE Comparison</h2>
+
+            <canvas id="maeChart"></canvas>
+
+        </div>
+
+        <div class="image-grid">
+
+            <div class="img-card">
+                <img src="{{ url_for('static', filename='images/comparison.png') }}">
+            </div>
+
+            <div class="img-card">
+                <img src="{{ url_for('static', filename='images/metrics_bar.png') }}">
+            </div>
+
+            <div class="img-card">
+                <img src="{{ url_for('static', filename='images/kmeans_clusters.png') }}">
+            </div>
+
+            <div class="img-card">
+                <img src="{{ url_for('static', filename='images/heatmap.png') }}">
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const comparisonData = {{ comparison | tojson }};
+
+        const models = comparisonData.map(item => item.Model);
+
+        const maeValues = comparisonData.map(item =>
+            parseFloat(item.MAE) || 0
+        );
+
+        const rmseValues = comparisonData.map(item =>
+            parseFloat(item.RMSE) || 0
+        );
+
+        new Chart(document.getElementById('rmseChart'), {
+
+            type: 'bar',
+
+            data: {
+
+                labels: models,
+
+                datasets: [{
+                    label: 'RMSE',
+                    data: rmseValues,
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('maeChart'), {
+
+            type: 'line',
+
+            data: {
+
+                labels: models,
+
+                datasets: [{
+                    label: 'MAE',
+                    data: maeValues,
+                    borderWidth: 2,
+                    tension: 0.3
+                }]
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

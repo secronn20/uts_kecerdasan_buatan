@@ -1,0 +1,8 @@
+﻿6 files OK
+  OK: app.py
+  OK: train.py
+  OK: src\evaluation.py
+  OK: src\preprocessing.py
+  OK: src\visualization.py
+  OK: src\__init__.py
+No syntax errors!
